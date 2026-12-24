@@ -72,14 +72,6 @@ function normalizeFrontendOrigin(value: string, requireHttps: boolean): string {
   return parsedOrigin.origin
 }
 
-function fetchFrontendOrigins(): string[] {
-  const devMode = readBooleanEnv('DEV_MODE')
-
-  return cleanRepeated(
-    readListEnv('FRONTEND_ORIGINS').map(origin => normalizeFrontendOrigin(origin, !devMode))
-  )
-}
-
 function fetchMongoURI(): string {
   const uri = fetchEnv('MONGODB_URI')
   const dbName = fetchEnv('MONGODB_DB_NAME')
@@ -91,11 +83,15 @@ function fetchMongoURI(): string {
 const env = {
   devMode: readBooleanEnv('DEV_MODE'),
   port: readPort(),
-  frontendOrigins: fetchFrontendOrigins(),
+  frontendOrigins: readListEnv('FRONTEND_ORIGINS'),
   dnsServers: cleanRepeated(readListEnv('DNS_SERVERS')),
   mongoUri: fetchMongoURI(),
   jwtSecret: fetchEnv('JWT_SECRET'),
 }
+
+env.frontendOrigins = cleanRepeated(
+  env.frontendOrigins.map(origin => normalizeFrontendOrigin(origin, !env.devMode))
+)
 
 if (!env.devMode && env.frontendOrigins.length === 0) {
   throw new Error('FRONTEND_ORIGINS must include an HTTPS origin when DEV_MODE=false')

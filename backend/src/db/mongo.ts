@@ -4,9 +4,7 @@ import env from '../config/env.js'
 let connection: Promise<mongoose.Mongoose> | null = null
 
 export function connectMongo(): Promise<mongoose.Mongoose> {
-  if (!connection) {
-    connection = mongoose.connect(env.mongoUri)
-  }
+  if (!connection) connection = mongoose.connect(env.mongoUri)
 
   return connection
 }
