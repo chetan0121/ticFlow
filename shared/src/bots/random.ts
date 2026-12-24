@@ -1,6 +1,6 @@
 import { GameEngine } from '../engine.js'
 import { getAvailableMoves } from './moves.js'
-import type { GameConfig, GameState, Move } from '../types.js'
+import type { GameConfig, GameState } from '../types.js'
 
 export class RandomBot {
   private readonly random: () => number
@@ -10,7 +10,9 @@ export class RandomBot {
   }
 
   nextMove(game: GameState, config: GameConfig): GameState | null {
-    const availableMoves = this.getAvailableMoves(game)
+    if (game.status !== 'playing') return null
+
+    const availableMoves = getAvailableMoves(game)
 
     if (availableMoves.length === 0) return null
 
@@ -21,9 +23,5 @@ export class RandomBot {
     const move = availableMoves[moveIndex]
 
     return move ? GameEngine.nextMove(game, move, config) : null
-  }
-
-  private getAvailableMoves(game: GameState): Move[] {
-    return game.status === 'playing' ? getAvailableMoves(game) : []
   }
 }

@@ -1,11 +1,7 @@
-import type { BoardState, GameState, Move } from '../types.js'
+import type { GameState, Move } from '../types.js'
 
 export function getAvailableMoves(game: GameState): Move[] {
-  return getAvailableMovesFromBoard(game.baseGame.board)
-}
-
-export function getAvailableMovesFromBoard(board: BoardState): Move[] {
-  return board.flatMap((row, rowIndex) =>
+  return game.baseGame.board.flatMap((row, rowIndex) =>
     row.flatMap((cell, columnIndex) =>
       cell === null ? ([[rowIndex, columnIndex]] as Move[]) : []
     )
