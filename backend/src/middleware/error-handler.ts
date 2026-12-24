@@ -44,9 +44,7 @@ export function errorHandler(
       ? error.message
       : String(error)
 
-  if (env.devMode) {
-    console.error('[errorHandler]', error)
-  }
+  console.error('[errorHandler]', error)
 
   res.status(500).json({ error: message })
 }
