@@ -8,7 +8,7 @@
     "backend"
   ],
   "scripts": {
-    "dev": "bun run --filter '@ticflow/shared' --filter '@ticflow/frontend' --filter '@ticflow/backend' --parallel dev",
+    "dev": "bun run --filter '@ticflow/frontend' --filter '@ticflow/backend' --parallel dev",
     "format": "bun run --cwd shared format && bun run --cwd frontend format && bun run --cwd backend format",
     "lint": "bun run --cwd shared lint && bun run --cwd frontend lint && bun run --cwd backend lint",
     "ts-check": "bun run --cwd shared ts-check && bun run --cwd frontend ts-check && bun run --cwd backend ts-check",
