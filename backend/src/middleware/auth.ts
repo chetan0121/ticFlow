@@ -26,28 +26,24 @@ export function getSessionToken(request: Request): string | undefined {
   return typeof token === 'string' && token.length > 0 ? token : undefined
 }
 
-export function requireAuth(
+export async function requireAuth(
   request: Request,
   response: Response<unknown, AuthLocals>,
   next: NextFunction
-): void {
+): Promise<void> {
   const token = getSessionToken(request)
 
   if (!token) {
-    next(HttpError.unauthorized('Unauthorized'))
-    return
+    throw HttpError.unauthorized('Unauthorized')
   }
 
-  getSession(token)
-    .then(session => {
-      if (session.refreshed) {
-        setAuthCookie(response, session.token, session.cookieMaxAge)
-      }
+  const session = await getSession(token)
+  if (session.refreshed) {
+    setAuthCookie(response, session.token, session.cookieMaxAge)
+  }
 
-      response.locals.auth = { user: session.user, sessionId: session.sessionId }
-      next()
-    })
-    .catch(next)
+  response.locals.auth = { user: session.user, sessionId: session.sessionId }
+  next()
 }
 
 export function getAuthSession(response: Response<unknown, AuthLocals>): AuthSession {
