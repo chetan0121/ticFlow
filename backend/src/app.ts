@@ -36,7 +36,6 @@ export function getNewApp() {
 
   // Request body parsers
   app.use(express.json({ limit: '32kb' }))
-  app.use(express.urlencoded({ extended: true }))
 
   // routes
   app.use(healthRouter)
