@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "bun --watch src/server.ts",
+    "dev": "cd .. && bun --env-file=backend/.env --watch backend/src/server.ts",
     "format": "prettier --write \"**/*.{ts,js,json,md}\" --ignore-path ../.gitignore",
     "lint": "eslint . --max-warnings 0",
     "ts-check": "tsc -p tsconfig.json --noEmit",
